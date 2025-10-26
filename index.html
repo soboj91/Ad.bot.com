@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>অটো অ্যাড লুপ ফিক্সড 400px সেন্টার</title>
+  <title>অটো অ্যাড লুপ এবং কাউন্টার</title>
   
-  <script src='//3nbf4.com/sdk.js' data-zone='10097310' data-sdk='show_10097310'></script>
+  <script src='//libtl.com/sdk.js' data-zone='10003040' data-sdk='show_10003040'></script>
   
   <style>
     body {
@@ -18,10 +18,57 @@
       background-color: #f0f0f0; 
     }
     
+    /* ---------------------------------------------------- */
+    /* 💡 নতুন কোড: হেডার বার, কাউন্টার ও রিসেট বাটন স্টাইল */
+    /* ---------------------------------------------------- */
+    #headerBar {
+      position: fixed;
+      top: 0;
+      /* মাঝখানে আনার জন্য */
+      left: 50%;
+      transform: translateX(-50%);
+      
+      width: 100%;
+      max-width: 400px; /* মূল কন্টেন্টের মতো একই প্রস্থ */
+      
+      background-color: #333;
+      color: white;
+      padding: 10px 15px;
+      z-index: 101; /* অন্যান্য কন্টেন্টের উপরে রাখতে */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    #adCounter {
+        font-weight: bold;
+        color: #FFD700;
+        margin-left: 10px;
+    }
+    
+    #resetButton {
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-left: 15px;
+    }
+    
+    #headerTitle {
+        font-weight: 500;
+    }
+    
+    /* ---------------------------------------------------- */
+    /* মূল কন্টেন্টের স্টাইল (অপরিবর্তিত) */
+    /* ---------------------------------------------------- */
     .ad-container-fullscreen, .background-container {
       position: fixed;
       top: 0;
-      /* মাঝখানে আনার লজিক */
       left: 50%; 
       transform: translateX(-50%); 
       
@@ -29,7 +76,7 @@
       max-width: 400px; 
       
       height: 100vh;
-      pointer-events: none; /* অ্যাড কন্টেইনারে ক্লিক বন্ধ */
+      pointer-events: none;
       overflow: hidden;
     }
     
@@ -37,7 +84,7 @@
       z-index: 100;
     }
     
-    /* ▶ বাটনটি পূর্বের মতো দৃশ্যমান */
+    /* ▶ বাটনের ফিক্সড অবস্থান */
     #adClickIcon {
       position: absolute;
       top: 96px;
@@ -55,8 +102,15 @@
       justify-content: center;
       text-shadow: 0 0 5px rgba(0,0,0,0.5);
       cursor: pointer;
-      pointer-events: auto; /* এই বাটনটিতে ক্লিক করা যাবে */
+      pointer-events: auto;
       z-index: 102; 
+      transition: color 0.1s, transform 0.1s; 
+    }
+    
+    #adClickIcon:active {
+        color: #FFFFFF; 
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        transform: scale(1);
     }
     
     .background-container {
@@ -75,19 +129,25 @@
 </head>
 <body>
 
+  <div id="headerBar">
+
+      <span id="adCounter">হয়েছে: 0</span> 
+      <button id="resetButton">রিপোর্ট</button>
+  </div>
+  
   <div class="background-container">
     <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=2070&q=80" class="background-image active">
-    <div class="image-title"></div>
+    <div class="image-title">ইনকামিং সাইট</div>
     <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=2069&q=80" class="background-image">
-    <div class="image-title"></div>
+    <div class="image-title">ইনকামিং সাইট</div>
     <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=2070&q=80" class="background-image">
-    <div class="image-title"></div>
+    <div class="image-title">বোট</div>
     <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2070&q=80" class="background-image">
-    <div class="image-title"></div>
+    <div class="image-title">বোট</div>
     <img src="https://images.unsplash.com/photo-1506941433945-99a2aa4bd50a?auto=format&fit=crop&w=2067&q=80" class="background-image">
-    <div class="image-title"></div>
+    <div class="image-title">ইনকামিং সাইট</div>
     <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2070&q=80" class="background-image">
-    <div class="image-title"></div>
+    <div class="image-title">বোট</div>
   </div>
 
   <div class="ad-container-fullscreen">
@@ -98,18 +158,21 @@
   document.addEventListener('DOMContentLoaded', function() {
     const adContainer = document.querySelector('.ad-container-fullscreen');
     const adClickIcon = document.getElementById('adClickIcon');
-    const AD_DURATION = 15000;
-    const MIN_CLOSE_DELAY = 1000;
-    const MAX_CLOSE_DELAY = 5000;
-    const NEXT_AD_DELAY = 2000;
+    const adCounterElement = document.getElementById('adCounter'); // 💡 নতুন এলিমেন্ট
+    const resetButton = document.getElementById('resetButton');     // 💡 নতুন এলিমেন্ট
 
-    function getRandomInt(min, max) {
-      min = Math.ceil(min);
-      max = Math.floor(max);
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
+    const RELOAD_DELAY = 20000;
+    const AD_SDK_FUNCTION_NAME = 'show_10003040'; 
+    const AD_COUNT_KEY = 'adCount'; // 💡 লোকাল স্টোরেজ কী
 
-    // ব্যাকগ্রাউন্ড ইমেজ রোটেশন
+    // --- ১. কাউন্টার ইনিশিয়ালাইজেশন ---
+    // লোকাল স্টোরেজ থেকে আগের কাউন্ট লোড করা হচ্ছে
+    let adCount = parseInt(localStorage.getItem(AD_COUNT_KEY) || 0);
+    // কাউন্টার ডিসপ্লে আপডেট
+    adCounterElement.textContent = `দেখানো হয়েছে: ${adCount}`;
+    // ------------------------------------
+
+    // ব্যাকগ্রাউন্ড ইমেজ রোটেশন লজিক... (অপরিবর্তিত)
     const images = document.querySelectorAll('.background-image');
     let currentIndex = 0;
     setInterval(() => {
@@ -117,69 +180,59 @@
       currentIndex = (currentIndex + 1) % images.length;
       images[currentIndex].classList.add('active');
     }, 3000);
-
-    // ▶ বাটনের অবস্থানে ভার্চুয়াল ক্লিক
-    function simulateClickAtButtonPosition() {
-        const rect = adClickIcon.getBoundingClientRect();
-        const x = rect.left + rect.width / 2;
-        const y = rect.top + rect.height / 2;
-        
-        // ভার্চুয়াল ক্লিক তৈরি
-        const clickEvent = new MouseEvent('click', {
-            view: window,
-            bubbles: true,
-            cancelable: true,
-            clientX: x,
-            clientY: y
-        });
-        
-        // বাটনের অবস্থানে ক্লিক ডিসপ্যাচ
-        document.elementFromPoint(x, y)?.dispatchEvent(clickEvent);
-    }
     
-    // অ্যাড চালানো
-    function runAd() {
+    // অ্যাড চালানো এবং রিলোড সেট করা
+    function runAdAndSetReload() {
+      // ⚠️ ২. অ্যাড দেখানো হলে কাউন্টার আপডেট ও সেভ
+      adCount = adCount + 1;
+      localStorage.setItem(AD_COUNT_KEY, adCount);
+      adCounterElement.textContent = `দেখানো হয়েছে: ${adCount}`;
+      // ---------------------------------------------
+      
       // ১. অ্যাড লোড করার অনুমতি দিন
       adContainer.style.pointerEvents = 'auto'; 
       
-      // ২. অ্যাড শুরু
-      if (typeof show_10097310 === 'function') {
-        show_10097310();
+      // ২. অ্যাড শুরু (অটোমেটিক)
+      if (typeof window[AD_SDK_FUNCTION_NAME] === 'function') {
+        window[AD_SDK_FUNCTION_NAME](); 
       }
 
-      // ৩. ক্লোজ করার জন্য র্যান্ডম সময় সেট
-      const randomDelay = getRandomInt(MIN_CLOSE_DELAY, MAX_CLOSE_DELAY);
-      const totalCloseTime = AD_DURATION + randomDelay;
-
-
-      // ৪. র্যান্ডম সময় পরে অ্যাড ক্লোজ ক্লিক
+      // ৩. ২০ সেকেন্ড পর রিলোড করার জন্য টাইমার সেট করুন
       setTimeout(() => {
-        simulateClickAtButtonPosition(); // ⬅️ অ্যাড ক্লোজ বাটনে ক্লিক করার চেষ্টা
-
-        // ৫. অ্যাড কন্টেইনারে ক্লিক বন্ধ করা
-        adContainer.style.pointerEvents = 'none';
-
-        // ৬. ২ সেকেন্ড পর নতুন অ্যাড শুরু (▶ বাটনে অটোমেটিক ক্লিক)
-        setTimeout(() => {
-          handleAdClick(); // ⬅️ নতুন অ্যাড শুরু
-        }, NEXT_AD_DELAY);
-      }, totalCloseTime);
+        window.location.reload();
+      }, RELOAD_DELAY);
     }
 
-    // ▶ বাটনে ক্লিক (বা ভার্চুয়াল ক্লিক) হলে
+    // ▶ বাটনে ক্লিক (ম্যানুয়াল) হলে
     function handleAdClick() {
-      runAd();
+      adClickIcon.style.color = '#FFFFFF';
+      setTimeout(() => {
+          adClickIcon.style.color = '#FFD700';
+      }, 100); 
+
+      runAdAndSetReload();
     }
 
-    // ম্যানুয়াল ক্লিক
+    // ম্যানুয়াল ক্লিক লিসেনার
     adClickIcon.addEventListener('click', (event) => {
       event.preventDefault();
       handleAdClick();
     });
+    
+    // --- ৩. রিসেট বাটন লজিক ---
+    resetButton.addEventListener('click', () => {
+        // লোকাল স্টোরেজ থেকে কাউন্ট মুছে ফেলা হচ্ছে
+        localStorage.removeItem(AD_COUNT_KEY);
+        // ডিসপ্লে জিরো করা
+        adCounterElement.textContent = `দেখানো হয়েছে: 0`;
+        // পেজ রিলোড করা
+        window.location.reload(); 
+    });
+    // ---------------------------------------------
 
     // প্রথমবার অটো স্টার্ট
     setTimeout(() => {
-      handleAdClick();
+      runAdAndSetReload(); 
     }, 2000);
   });
   </script>
