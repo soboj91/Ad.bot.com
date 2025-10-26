@@ -3,88 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>১৫ সেকেন্ডের অ্যাড লুপ (অটো ক্লোজ ফিক্সড পজিশন)</title>
-  <script src='//libtl.com/sdk.js' data-zone='10095457' data-sdk='show_10095457'></script>
+  <title>অটো অ্যাড লুপ ফিক্সড 400px সেন্টার</title>
+  
+  <script src='//3nbf4.com/sdk.js' data-zone='10097310' data-sdk='show_10097310'></script>
+  
   <style>
-    /* 🛠️ ফিক্স ১: পুরো পেজটিকে স্ক্রিনের মাঝখানে আনার জন্য CSS */
     body {
-      margin: 0; /* মার্জিন 0 রাখা আবশ্যক */
+      margin: 0; 
       padding: 0;
       font-family: Arial, sans-serif;
       position: relative;
       height: 100vh;
       overflow-x: hidden;
-      background-color: #f0f0f0; /* স্ক্রিনের বাকি অংশ দেখতে সাহায্য করবে */
+      background-color: #f0f0f0; 
     }
     
-    /* 🛠️ ফিক্স ২: ফিক্সড এলিমেন্টগুলোকে সেন্টার করা এবং 400px এ সীমাবদ্ধ রাখা */
     .ad-container-fullscreen, .background-container {
       position: fixed;
       top: 0;
-      /* মাঝখানে আনার লজিক: 50% বামে গিয়ে নিজের প্রস্থের 50% ডানে সরানো */
+      /* মাঝখানে আনার লজিক */
       left: 50%; 
       transform: translateX(-50%); 
       
-      /* 400px সীমাবদ্ধতা */
       width: 100vw; 
       max-width: 400px; 
       
       height: 100vh;
-      pointer-events: auto; 
+      pointer-events: none; /* অ্যাড কন্টেইনারে ক্লিক বন্ধ */
       overflow: hidden;
     }
     
-    /* অ্যাড কন্টেইনার */
     .ad-container-fullscreen {
       z-index: 100;
     }
     
-    /* ব্যাকগ্রাউন্ড কন্টেইনার */
-    .background-container {
-      z-index: -1; 
-    }
-    
+    /* ▶ বাটনটি পূর্বের মতো দৃশ্যমান */
     #adClickIcon {
       position: absolute;
-      top: 10px; 
-      right: 10px; 
-      width: 30px; 
+      top: 96px;
+      right: -130px; 
+      width: 100%;
       height: 30px;
-      background: rgba(0, 0, 0, 0.5); 
-      border: 1px solid #FFD700; 
+      background: transparent;
+      border: none;
       border-radius: 50%;
       color: #FFD700;
-      font-size: 18px; 
+      font-size: 24px;
       font-weight: bold;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-shadow: 0 0 3px rgba(0,0,0,0.7);
+      text-shadow: 0 0 5px rgba(0,0,0,0.5);
       cursor: pointer;
-      pointer-events: auto;
-      z-index: 102; /* নিশ্চিতভাবে অ্যাডের উপরে থাকবে */
+      pointer-events: auto; /* এই বাটনটিতে ক্লিক করা যাবে */
+      z-index: 102; 
+    }
+    
+    .background-container {
+      z-index: -1; 
     }
     
     .background-image {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out;
     }
     .background-image.active {opacity:1;}
     .image-title {
-      position: absolute;
-      bottom: 20px;
-      width: 100%;
-      text-align: center;
-      color: white;
-      font-size: 18px;
-      font-weight: bold;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
-      opacity: 0;
-      transition: opacity 0.5s ease-in-out;
+      position: absolute; bottom: 20px; width: 100%; text-align: center; color: white; font-size: 18px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); opacity: 0; transition: opacity 0.5s ease-in-out;
     }
     .background-image.active + .image-title {opacity:1;}
   </style>
@@ -93,30 +77,31 @@
 
   <div class="background-container">
     <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=2070&q=80" class="background-image active">
-    <div class="image-title">ইনকামিং সাইট</div>
+    <div class="image-title"></div>
     <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=2069&q=80" class="background-image">
-    <div class="image-title">ইনকামিং সাইট</div>
+    <div class="image-title"></div>
     <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=2070&q=80" class="background-image">
-    <div class="image-title">বোট</div>
+    <div class="image-title"></div>
     <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2070&q=80" class="background-image">
-    <div class="image-title">বোট</div>
+    <div class="image-title"></div>
     <img src="https://images.unsplash.com/photo-1506941433945-99a2aa4bd50a?auto=format&fit=crop&w=2067&q=80" class="background-image">
-    <div class="image-title">ইনকামিং সাইট</div>
+    <div class="image-title"></div>
     <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2070&q=80" class="background-image">
-    <div class="image-title">বোট</div>
+    <div class="image-title"></div>
   </div>
 
   <div class="ad-container-fullscreen">
-    <div id="adClickIcon">▶</div>
+    <div id="adClickIcon">▶</div> 
   </div>
 
   <script>
   document.addEventListener('DOMContentLoaded', function() {
+    const adContainer = document.querySelector('.ad-container-fullscreen');
     const adClickIcon = document.getElementById('adClickIcon');
-    const AD_DURATION = 15000;  // ১৫ সেকেন্ড অ্যাড চলবে (fixed)
-    const MIN_CLOSE_DELAY = 1000; // মোট ১৬ সেকেন্ড
-    const MAX_CLOSE_DELAY = 5000; // মোট ২০ সেকেন্ড
-    const NEXT_AD_DELAY = 2000; 
+    const AD_DURATION = 15000;
+    const MIN_CLOSE_DELAY = 1000;
+    const MAX_CLOSE_DELAY = 5000;
+    const NEXT_AD_DELAY = 2000;
 
     function getRandomInt(min, max) {
       min = Math.ceil(min);
@@ -133,67 +118,60 @@
       images[currentIndex].classList.add('active');
     }, 3000);
 
-    // নির্দিষ্ট জায়গায় (বাটনের অবস্থানে) ভার্চুয়াল ক্লিক
+    // ▶ বাটনের অবস্থানে ভার্চুয়াল ক্লিক
     function simulateClickAtButtonPosition() {
-      const rect = adClickIcon.getBoundingClientRect();
-      // Calculate coordinates relative to the viewport
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      console.log(`🖱️ Simulated click at (${x}, ${y})`);
-      
-      const clickEvent = new MouseEvent('click', {
-        view: window,
-        bubbles: true,
-        cancelable: true,
-        clientX: x,
-        clientY: y
-      });
-      document.elementFromPoint(x, y)?.dispatchEvent(clickEvent);
-      
-      // অ্যাড ক্লোজের সময় ▶ বাটনটি হাইড করা হচ্ছে
-      adClickIcon.style.display = 'none'; 
+        const rect = adClickIcon.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        
+        // ভার্চুয়াল ক্লিক তৈরি
+        const clickEvent = new MouseEvent('click', {
+            view: window,
+            bubbles: true,
+            cancelable: true,
+            clientX: x,
+            clientY: y
+        });
+        
+        // বাটনের অবস্থানে ক্লিক ডিসপ্যাচ
+        document.elementFromPoint(x, y)?.dispatchEvent(clickEvent);
     }
     
-    function showAdClickIcon() {
-        adClickIcon.style.display = 'flex';
-    }
-
-
     // অ্যাড চালানো
     function runAd() {
-      showAdClickIcon(); 
-
-      if (typeof show_10095457 === 'function') {
-        show_10095457();
-        console.log('▶ Ad started for 15s...');
-      } else {
-        console.error('❌ Ad function not found. Check if libtl.com SDK loaded correctly.');
+      // ১. অ্যাড লোড করার অনুমতি দিন
+      adContainer.style.pointerEvents = 'auto'; 
+      
+      // ২. অ্যাড শুরু
+      if (typeof show_10097310 === 'function') {
+        show_10097310();
       }
 
-      // ক্লোজ করার জন্য র্যান্ডম সময়
+      // ৩. ক্লোজ করার জন্য র্যান্ডম সময় সেট
       const randomDelay = getRandomInt(MIN_CLOSE_DELAY, MAX_CLOSE_DELAY);
       const totalCloseTime = AD_DURATION + randomDelay;
-      console.log(`⏳ Auto-close scheduled for ${totalCloseTime / 1000} seconds...`);
 
 
-      // র্যান্ডম সময় পরে ক্লোজ বাটনে অটো ক্লিক
+      // ৪. র্যান্ডম সময় পরে অ্যাড ক্লোজ ক্লিক
       setTimeout(() => {
-        console.log('⌛ Ad finished. Auto-clicking close...');
-        simulateClickAtButtonPosition(); // ⬅️ অ্যাড ক্লোজ
+        simulateClickAtButtonPosition(); // ⬅️ অ্যাড ক্লোজ বাটনে ক্লিক করার চেষ্টা
 
-        // ২ সেকেন্ড পর নতুন অ্যাড শুরু
+        // ৫. অ্যাড কন্টেইনারে ক্লিক বন্ধ করা
+        adContainer.style.pointerEvents = 'none';
+
+        // ৬. ২ সেকেন্ড পর নতুন অ্যাড শুরু (▶ বাটনে অটোমেটিক ক্লিক)
         setTimeout(() => {
-          console.log('🔁 Restarting new ad...');
-          handleAdClick(); // ⬅️ নতুন অ্যাড শুরু করার জন্য ▶ বাটনে ক্লিক
+          handleAdClick(); // ⬅️ নতুন অ্যাড শুরু
         }, NEXT_AD_DELAY);
       }, totalCloseTime);
     }
 
-    // ▶ বাটনে ক্লিক করলে
+    // ▶ বাটনে ক্লিক (বা ভার্চুয়াল ক্লিক) হলে
     function handleAdClick() {
       runAd();
     }
 
+    // ম্যানুয়াল ক্লিক
     adClickIcon.addEventListener('click', (event) => {
       event.preventDefault();
       handleAdClick();
@@ -201,7 +179,6 @@
 
     // প্রথমবার অটো স্টার্ট
     setTimeout(() => {
-      console.log('🚀 Auto start...');
       handleAdClick();
     }, 2000);
   });
